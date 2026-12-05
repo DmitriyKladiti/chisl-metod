@@ -13,6 +13,19 @@ def experiment(f_bad, f_good, xs, f_exact):
         print(f"{x:>10.0e} | {b:>14.8e} | {g:>14.8e} | "
               f"{eb:>10.2e} | {eg:>10.2e}")
 
+def relative_error(approx, exact):
+    return abs(approx - exact) / abs(exact)
+
+print(relative_error(math.pi, 3.14))
+print(relative_error(0.3, (0.1 + 0.2)))
+
+total = 0.0
+for _ in range(10_000_000):
+    total += 0.1
+vals = [0.1] * 10_000_000
+
+print(relative_error((math.fsum(vals)), total))
+
 # Пример: f(x) = (1 - cos x) / x^2
 xs = [10**10, 10**12, 10**14]
 experiment(
